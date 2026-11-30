@@ -103,3 +103,6 @@ None. There is no `.env.example`, and the code has no `process.env`/`import.meta
 - The Pipeline grid has one stray `</a>` just before it closes. Browsers ignore it.
 - The Heresy timeline needs JavaScript; with scripts disabled the tab shows only its heading and legend.
 - Recent commit messages ("Update index.html", "Hello → Goodbye") don't describe the changes. Use descriptive messages.
+
+## Repo hygiene
+- `.gitignore` excludes `.env` files, OS/editor clutter and local tool folders (.vercel, .wrangler, node_modules). Keep secrets out of the repo.
