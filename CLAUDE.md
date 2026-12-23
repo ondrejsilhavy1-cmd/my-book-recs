@@ -110,3 +110,4 @@ None. There is no `.env.example`, and the code has no `process.env`/`import.meta
 - Text on orange uses --on-accent #001D29 (white on #FE6700 fails WCAG); h1 uses Fraunces serif.
 - Light theme: ivory #FFFAF3, ice-teal surfaces, accent ink #C83300.
 - Heresy tab: same scoped vars, recoloured to the dark orange/red ramp (#000F1B, #1D0000, #340000, #AA0400, #FE6700).
+- 2026-12-23 reading update: Chaos (Tom O'Neill) moved from Pipeline to Timeless Recommendations (9/10, Biography tag). A Thousand Sons set to status 'reading' in HERESY; the tile is now "Currently Reading" with 2 books (A Thousand Sons, The One Minute Manager, Open Library cover ISBN 9780688014292).

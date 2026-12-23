@@ -396,17 +396,26 @@
     <!-- ══ UP NEXT ══ -->
     <div class="tile tile-reading">
     <div class="section-header">
-        <h2>Up Next</h2>
-        <span class="count" data-count=".reading-grid .card-featured">1 book</span>
+        <h2>Currently Reading</h2>
+        <span class="count" data-count=".reading-grid .card-featured">2 books</span>
     </div>
     <div class="reading-grid">
         <a href="https://www.amazon.com/Thousand-Sons-Horus-Heresy/dp/1844168093" target="_blank" class="card-featured">
             <div class="cover"><img src="covers/heresy-12-a-thousand-sons.jpg" alt="A Thousand Sons" onerror="this.parentNode.innerHTML='<div class=cover-fb>A Thousand Sons</div>'"></div>
             <div class="info">
-                <span class="reading-badge up-next">Up next</span>
+                <span class="reading-badge">Reading now</span>
                 <strong>A Thousand Sons</strong>
                 <em>Graham McNeill — The Horus Heresy #12</em>
-                <div class="desc">Book 12 of 18 on my minimalist Heresy path, next after Ruinstorm.</div>
+                <div class="desc">Book 12 of 18 on my minimalist Heresy path, picked up after Ruinstorm.</div>
+            </div>
+        </a>
+        <a href="https://www.amazon.com/New-One-Minute-Manager/dp/0062367544" target="_blank" class="card-featured">
+            <div class="cover"><img src="https://covers.openlibrary.org/b/isbn/9780688014292-L.jpg" alt="The One Minute Manager" onerror="this.parentNode.innerHTML='<div class=cover-fb>The One Minute Manager</div>'"></div>
+            <div class="info">
+                <span class="reading-badge">Reading now</span>
+                <strong>The One Minute Manager</strong>
+                <em>Kenneth Blanchard &amp; Spencer Johnson</em>
+                <div class="desc">A short classic on management: one-minute goals, praisings and redirects.</div>
             </div>
         </a>
     </div>
@@ -569,6 +578,10 @@
             <div class="cover-wrap"><img src="https://covers.openlibrary.org/b/isbn/9781591848141-L.jpg" alt="American Kingpin" onerror="coverFb(this,'American Kingpin')"></div>
             <div class="info"><strong>American Kingpin</strong><em>Nick Bilton</em><div class="desc">An amazing true-crime story and a must-read for fans of freedom and crypto. The hunt for Ross Ulbricht and the rise and fall of Silk Road — the dark-web marketplace that ran on Bitcoin before most people knew what Bitcoin was.</div><div class="rating"><span class="rating-score">8/10</span></div></div>
         </a>
+        <a href="https://www.amazon.com/Chaos-Charles-Manson-History-Sixties/dp/0316477559" target="_blank" class="card" data-tags="Biography">
+            <div class="cover-wrap"><img src="https://covers.openlibrary.org/b/isbn/9780316477550-L.jpg" alt="Chaos" onerror="coverFb(this,'Chaos')"></div>
+            <div class="info"><strong>Chaos</strong><em>Tom O'Neill</em><div class="desc">Fascinating story for enjoyers of true crime and conspiracies.</div><div class="rating"><span class="rating-score">9/10</span></div></div>
+        </a>
         <a href="https://www.amazon.com/Technological-Republic-Power-Belief-Future/dp/0593798694" target="_blank" class="card" data-tags="Business Sovereignty">
             <div class="cover-wrap"><img src="https://m.media-amazon.com/images/I/81U7o8Z8ZFL._SL1500_.jpg" alt="The Technological Republic" onerror="this.style.display='none'"></div>
             <div class="info"><strong>The Technological Republic</strong><em>Alexander Karp</em><div class="desc">Karp makes an uncomfortable argument: liberal democracies that refuse to build weapons and surveillance infrastructure are choosing decline. Coming from the Palantir CEO it's not abstract — he's built it. Provocative, intentionally so, and more honest about the tradeoffs of power than most books in this space.</div><div class="rating"><span class="rating-score">7/10 — inspirational</span></div></div>
@@ -591,10 +604,6 @@
         </div>
         <div class="section-divider"></div>
         <div class="pipeline-grid">
-            <a href="https://www.amazon.com/Chaos-Charles-Manson-History-Sixties/dp/0316477559" target="_blank" class="card-mini">
-                <div class="cover-wrap"><img src="https://covers.openlibrary.org/b/isbn/9780316477550-L.jpg" alt="Chaos" onerror="this.style.display='none'"></div>
-                <div class="info"><strong>Chaos</strong><em>Tom O'Neill</em></div>
-            </a>
             <a href="https://www.amazon.com/Beginning-Infinity-Explanations-Transform-World/dp/0143121359" target="_blank" class="card-mini">
                 <div class="cover-wrap"><img src="https://m.media-amazon.com/images/I/716R8HCtH+L._SL1500_.jpg" alt="The Beginning of Infinity" onerror="this.style.display='none'"></div>
                 <div class="info"><strong>The Beginning of Infinity</strong><em>David Deutsch</em></div>
@@ -741,7 +750,7 @@ const HERESY = [
   { arc: 'main', part: 'Part III — Imperium Secundus', title: 'Angels of Caliban', author: 'Gav Thorpe', cover: 'covers/heresy-10-angels-of-caliban.jpg', status: 'read', optional: false, rating: 'Read' },
   { arc: 'main', part: 'Part III — Imperium Secundus', title: 'Ruinstorm', author: 'David Annandale', cover: 'covers/heresy-11-ruinstorm.jpg', status: 'read', optional: false, rating: '7/10' },
 
-  { arc: 'main', part: 'Part IV — Magnus, Russ & Khan', title: 'A Thousand Sons', author: 'Graham McNeill', cover: 'covers/heresy-12-a-thousand-sons.jpg', status: 'unread', optional: false, rating: null },
+  { arc: 'main', part: 'Part IV — Magnus, Russ & Khan', title: 'A Thousand Sons', author: 'Graham McNeill', cover: 'covers/heresy-12-a-thousand-sons.jpg', status: 'reading', optional: false, rating: null },
   { arc: 'main', part: 'Part IV — Magnus, Russ & Khan', title: 'Scars', author: 'Chris Wraight', cover: 'covers/heresy-13-scars.jpg', status: 'unread', optional: false, rating: null },
   { arc: 'main', part: 'Part IV — Magnus, Russ & Khan', title: 'Path of Heaven', author: 'Chris Wraight', cover: 'covers/heresy-14-path-of-heaven.jpg', status: 'unread', optional: false, rating: null },
 
