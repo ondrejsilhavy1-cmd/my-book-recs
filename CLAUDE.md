@@ -103,3 +103,11 @@ None. There is no `.env.example`, and the code has no `process.env`/`import.meta
 - The Pipeline grid has one stray `</a>` just before it closes. Browsers ignore it.
 - The Heresy timeline needs JavaScript; with scripts disabled the tab shows only its heading and legend.
 - Recent commit messages ("Update index.html", "Hello → Goodbye") don't describe the changes. Use descriptive messages.
+
+## Palette remake (2026-12-23, branch design/indigo-orange-remake, draft)
+- Colour scheme now Natural Indigo #003740 + Blaze Orange #FE6700 (from @AlexCristache palette). Same layout and content as Proposal C.
+- Dark: bg #001D29, surfaces #002934/#003641, hairlines #16616E, text #FFFAF3, muted #B1E1EA/#91CED9, accent #FE6700/#FF8D43.
+- Text on orange uses --on-accent #001D29 (white on #FE6700 fails WCAG); h1 uses Fraunces serif.
+- Light theme: ivory #FFFAF3, ice-teal surfaces, accent ink #C83300.
+- Heresy tab: same scoped vars, recoloured to the dark orange/red ramp (#000F1B, #1D0000, #340000, #AA0400, #FE6700).
+- 2026-12-23 reading update: Chaos (Tom O'Neill) moved from Pipeline to Timeless Recommendations (9/10, Biography tag). A Thousand Sons set to status 'reading' in HERESY; the tile is now "Currently Reading" with 2 books (A Thousand Sons, The One Minute Manager, Open Library cover ISBN 9780688014292).
