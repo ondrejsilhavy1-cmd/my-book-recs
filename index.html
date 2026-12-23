@@ -4,28 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ondrej's Book Recommendations</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
     <style>
-        /* ══ PROPOSAL C — "Modern Bento + Timeline" ══ */
+        /* ══ Natural Indigo #003740 + Blaze Orange #FE6700 remake (on Proposal C bento + timeline layout) ══ */
         :root{
-            --bg:#0A0B10; --surface:#14161E; --surface-2:#1C1F2A; --border:#272B39;
-            --text:#ECEEF4; --muted:#A3ABBD; --faint:#737B8E;
-            --accent:#6F4DFF; --accent-ink:#B3A2FF; --accent-soft:rgba(124,92,255,.16);
-            --green:#3DD68C; --green-soft:rgba(61,214,140,.14);
-            --amber:#F5B544; --amber-soft:rgba(245,181,68,.14);
-            --track:#2B3040;
+            --bg:#001D29; --surface:#002934; --surface-2:#003641; --border:#16616E;
+            --text:#FFFAF3; --muted:#B1E1EA; --faint:#91CED9;
+            --accent:#FE6700; --accent-ink:#FF8D43; --accent-soft:rgba(254,103,0,.16); --on-accent:#001D29;
+            --green:#91CED9; --green-soft:rgba(145,206,217,.14);
+            --amber:#FFB476; --amber-soft:rgba(255,180,118,.14);
+            --track:#004B57;
+            --serif:'Fraunces',Georgia,serif;
             --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 14px 34px -20px rgba(0,0,0,.8);
             --disp:'Space Grotesk',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
             --r:22px; --r-sm:14px;
             color-scheme:dark;
         }
         body.light{
-            --bg:#F1F2F7; --surface:#FFFFFF; --surface-2:#F0F1F6; --border:#DFE2EB;
-            --text:#12141B; --muted:#535B6D; --faint:#7C8497;
-            --accent:#5B3DF5; --accent-ink:#4A2FD6; --accent-soft:rgba(91,61,245,.1);
-            --green:#0C8050; --green-soft:rgba(12,128,80,.12);
-            --amber:#9A5A00; --amber-soft:rgba(154,90,0,.12);
-            --track:#D9DCE8;
+            --bg:#FFFAF3; --surface:#FFFFFF; --surface-2:#F0FDFF; --border:#CDEFF5;
+            --text:#001D29; --muted:#16616E; --faint:#317784;
+            --accent:#FE6700; --accent-ink:#C83300; --accent-soft:rgba(254,103,0,.12); --on-accent:#001D29;
+            --green:#004B57; --green-soft:rgba(0,75,87,.1);
+            --amber:#AA0400; --amber-soft:rgba(170,4,0,.08);
+            --track:#CDEFF5;
             --shadow:0 1px 2px rgba(18,20,27,.04),0 14px 32px -22px rgba(18,20,27,.3);
             color-scheme:light;
         }
@@ -49,7 +50,7 @@
 
         .tile-profile .inner{display:flex;flex-direction:column;gap:14px}
         .tile-profile .inner img{width:76px;height:76px;border-radius:22px;object-fit:cover;border:2px solid var(--accent);box-shadow:0 0 0 5px var(--accent-soft);image-rendering:pixelated}
-        h1{font-family:var(--disp);font-weight:700;font-size:clamp(2em,4.4vw,3.3em);line-height:1.02;letter-spacing:-.035em;margin-top:6px}
+        h1{font-family:var(--serif);font-weight:700;font-size:clamp(2em,4.4vw,3.3em);line-height:1.02;letter-spacing:-.035em;margin-top:6px}
         h1 em{font-style:normal;color:var(--accent-ink)}
         .tagline{font-family:var(--disp);font-size:.8em;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
         .bio-text{font-size:1em;color:var(--muted);line-height:1.7;max-width:62ch}
@@ -58,16 +59,16 @@
         body.light .theme-toggle::after{content:'☾'}
         .theme-toggle:hover{border-color:var(--accent);transform:rotate(12deg)}
 
-        .tile-quote{background:linear-gradient(140deg,#7453FF,#4A2BD4);border-color:transparent;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:16px;position:relative;overflow:hidden}
+        .tile-quote{background:linear-gradient(140deg,#FE6700,#C83300);border-color:transparent;color:#001D29;display:flex;flex-direction:column;justify-content:space-between;gap:16px;position:relative;overflow:hidden}
         .quote-inner{display:flex;flex-direction:column;min-height:168px}
-        .quote-mark{font-family:var(--disp);font-size:4.6em;font-weight:700;line-height:.8;height:.5em;color:rgba(255,255,255,.4);display:block}
+        .quote-mark{font-family:var(--disp);font-size:4.6em;font-weight:700;line-height:.8;height:.5em;color:rgba(0,29,41,.4);display:block}
         .quote-text{font-family:var(--disp);font-weight:500;font-size:clamp(1.15em,1.7vw,1.4em);line-height:1.35;letter-spacing:-.01em;transition:opacity .4s ease;margin-top:10px}
-        .quote-author{font-family:var(--disp);font-size:.76em;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.82);margin-top:auto;padding-top:14px;transition:opacity .4s ease}
+        .quote-author{font-family:var(--disp);font-size:.76em;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(0,29,41,.82);margin-top:auto;padding-top:14px;transition:opacity .4s ease}
         .quote-dots{display:flex;gap:6px;flex-wrap:wrap}
-        .quote-dot{width:10px;height:10px;border-radius:99px;background:rgba(255,255,255,.35);transition:width .3s,background .3s}
-        .quote-dot:hover{background:rgba(255,255,255,.7)}
-        .quote-dot.active{width:28px;background:#fff}
-        .quote-dot:focus-visible{outline-color:#fff}
+        .quote-dot{width:10px;height:10px;border-radius:99px;background:rgba(0,29,41,.35);transition:width .3s,background .3s}
+        .quote-dot:hover{background:rgba(0,29,41,.7)}
+        .quote-dot.active{width:28px;background:#001D29}
+        .quote-dot:focus-visible{outline-color:#001D29}
 
         .tile-links{display:flex;align-items:center}
         .btn-group{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;width:100%}
@@ -116,7 +117,7 @@
         .tab-nav{display:flex;gap:6px;width:fit-content;max-width:100%;padding:6px;background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);margin-bottom:22px;scroll-margin-top:16px}
         .tab-btn{font-family:var(--disp);font-size:.76em;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:11px 20px;border-radius:12px;color:var(--muted);transition:background .2s,color .2s}
         .tab-btn:hover{color:var(--text);background:var(--surface-2)}
-        .tab-btn.active{background:var(--accent);color:#fff}
+        .tab-btn.active{background:var(--accent);color:var(--on-accent)}
         .tab-panel{display:none}
         .tab-panel.active{display:block;animation:panelIn .3s ease}
         @keyframes panelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -127,7 +128,7 @@
         .filter-label{display:none}
         .filter-btn{font-family:var(--disp);font-size:.72em;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:8px 15px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--muted);transition:all .2s}
         .filter-btn:hover{border-color:var(--accent);color:var(--text)}
-        .filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+        .filter-btn.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
         .card-featured.hidden,.card.hidden{display:none}
 
         /* ── BOOK GRID (Timeless) ── */
@@ -144,7 +145,7 @@
         .rating{margin-top:auto;padding-top:10px}
         .rating-score{display:inline-block;font-family:var(--disp);font-size:.76em;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);padding:4px 11px;border-radius:99px}
         .card-top{border-color:color-mix(in srgb,var(--accent) 55%,var(--border))}
-        .card-top .rating-score{background:var(--accent);color:#fff}
+        .card-top .rating-score{background:var(--accent);color:var(--on-accent)}
 
         /* ── PIPELINE ── */
         .pipeline-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
@@ -170,7 +171,7 @@
         .tl-legend li{display:flex;align-items:center;gap:8px}
         .lg{width:16px;height:16px;border-radius:50%;flex:none;border:2px solid var(--faint)}
         .lg-read{background:var(--green);border-color:var(--green)}
-        .lg-reading{border:4px solid var(--accent);background:#fff;box-shadow:0 0 0 3px var(--accent-soft)}
+        .lg-reading{border:4px solid var(--accent);background:#FFFAF3;box-shadow:0 0 0 3px var(--accent-soft)}
         .lg-optional{border:2px dashed var(--amber);border-radius:5px}
         .lg-track{width:30px;height:4px;border:0;border-radius:99px;background:linear-gradient(90deg,var(--accent) 60%,var(--track) 60%)}
 
@@ -192,7 +193,7 @@
         .tl-dot{position:absolute;z-index:1;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--surface);border:2px solid var(--faint);display:grid;place-items:center}
         .is-read .tl-dot{background:var(--green);border-color:var(--green)}
         .is-read .tl-dot::after{content:'✓';font-size:10px;font-weight:800;line-height:1;color:var(--surface)}
-        .is-reading .tl-dot{background:#fff;border:5px solid var(--accent);box-shadow:0 0 0 5px var(--accent-soft);animation:pulse 1.8s ease-in-out infinite}
+        .is-reading .tl-dot{background:#FFFAF3;border:5px solid var(--accent);box-shadow:0 0 0 5px var(--accent-soft);animation:pulse 1.8s ease-in-out infinite}
         .tl-stem{flex:none;width:2px;height:10px;background:var(--track)}
         .is-read .tl-stem{background:var(--green)}
         .is-reading .tl-stem{background:var(--accent)}
@@ -206,7 +207,7 @@
         .is-unread .heresy-book-title{color:var(--muted)}
         .heresy-book-rating,.heresy-reading-badge,.heresy-optional-badge{font-family:var(--disp);font-size:.7em;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap}
         .heresy-book-rating{margin-top:4px;color:var(--green);background:var(--green-soft)}
-        .heresy-reading-badge{margin-top:4px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--accent)}
+        .heresy-reading-badge{margin-top:4px;letter-spacing:.08em;text-transform:uppercase;color:var(--on-accent);background:var(--accent)}
         /* optional books hang off the main track on a dashed branch */
         .is-optional .tl-dot{width:10px;height:10px;margin:-5px 0 0 -5px;background:var(--surface);border:2px solid var(--amber);box-shadow:none;animation:none}
         .is-optional .tl-dot::after{content:none}
@@ -220,20 +221,20 @@
            nothing outside this panel changes. */
         #panel-heresy{
             --heresy-disp:'Cinzel','Trajan Pro',Georgia,serif;
-            --heresy-gold:#c9a24b; --heresy-gold-bright:#ecd08a; --heresy-gold-dim:#7d6332;
-            --heresy-parch:#1A1610; --heresy-parch-2:#241D14; --heresy-track:#372E20;
-            --heresy-red:#8E2A2A; --heresy-red-bright:#C0453F;
-            --surface:var(--heresy-parch); --surface-2:var(--heresy-parch-2); --border:#4A3C22;
-            --text:#F0E7D2; --muted:#BDB094; --faint:#8F8368;
-            --accent:var(--heresy-gold); --accent-ink:var(--heresy-gold-bright); --accent-soft:rgba(201,162,75,.18);
-            --track:var(--heresy-track); --amber:#D98A5B;
+            --heresy-gold:#FE6700; --heresy-gold-bright:#FF8D43; --heresy-gold-dim:#C83300;
+            --heresy-parch:#000F1B; --heresy-parch-2:#1D0000; --heresy-track:#340000;
+            --heresy-red:#AA0400; --heresy-red-bright:#EB5A00;
+            --surface:var(--heresy-parch); --surface-2:var(--heresy-parch-2); --border:#5F0000;
+            --text:#FFF2DB; --muted:#FFD09F; --faint:#FFB476;
+            --accent:var(--heresy-gold); --accent-ink:var(--heresy-gold-bright); --accent-soft:rgba(254,103,0,.18);
+            --track:var(--heresy-track); --amber:#FFB476;
         }
         body.light #panel-heresy{
-            --heresy-gold:#74520f; --heresy-gold-bright:#8a6010; --heresy-gold-dim:#a88a4c;
-            --heresy-parch:#F6EEDA; --heresy-parch-2:#EDE2C8; --heresy-track:#D8CBA8;
-            --heresy-red:#8E1F1F; --heresy-red-bright:#A32B2B;
-            --border:#D3C298; --text:#2A2217; --muted:#5C5036; --faint:#7A6E50;
-            --accent-soft:rgba(154,112,32,.16); --amber:#9A4A22;
+            --heresy-gold:#C83300; --heresy-gold-bright:#AA0400; --heresy-gold-dim:#EB5A00;
+            --heresy-parch:#FFFAF3; --heresy-parch-2:#FFF2DB; --heresy-track:#FFE5C2;
+            --heresy-red:#840000; --heresy-red-bright:#AA0400;
+            --border:#FFD09F; --text:#1D0000; --muted:#5F0000; --faint:#840000;
+            --accent-soft:rgba(200,51,0,.12); --amber:#AA0400;
         }
         #panel-heresy .heresy-section{
             border-color:var(--heresy-gold-dim);
@@ -262,16 +263,16 @@
         #panel-heresy .lg-reading{border-color:var(--heresy-gold)}
         #panel-heresy .heresy-book-title{font-family:var(--body)}
         #panel-heresy .heresy-book-rating,#panel-heresy .heresy-reading-badge,#panel-heresy .heresy-optional-badge{font-family:var(--heresy-disp);font-weight:700;letter-spacing:.06em;border-radius:3px}
-        #panel-heresy .heresy-reading-badge{color:#1A1610;background:var(--heresy-gold-bright);text-transform:uppercase}
+        #panel-heresy .heresy-reading-badge{color:#1D0000;background:var(--heresy-gold-bright);text-transform:uppercase}
         body.light #panel-heresy .heresy-reading-badge{color:#fff;background:var(--heresy-gold)}
         #panel-heresy .heresy-optional-badge{background:var(--heresy-parch);border-radius:3px}
         /* Siege of Terra: red-and-gold framed block */
-        #panel-heresy .tl-seg-siege{position:relative;padding:14px 18px 20px;border:1px solid var(--heresy-red);border-radius:6px;background:linear-gradient(180deg,rgba(142,42,42,.2),transparent 70%);box-shadow:inset 0 0 0 3px var(--heresy-parch),inset 0 0 0 4px var(--heresy-gold-dim)}
+        #panel-heresy .tl-seg-siege{position:relative;padding:14px 18px 20px;border:1px solid var(--heresy-red);border-radius:6px;background:linear-gradient(180deg,rgba(170,4,0,.22),transparent 70%);box-shadow:inset 0 0 0 3px var(--heresy-parch),inset 0 0 0 4px var(--heresy-gold-dim)}
         #panel-heresy .tl-seg-siege .heresy-part-label{color:var(--heresy-gold-bright);border-left-color:var(--heresy-red-bright);font-size:.8em;letter-spacing:.14em}
         body.light #panel-heresy .tl-seg-siege .heresy-part-label{color:var(--heresy-red)}
 
         /* ── CHROME ── */
-        #scrollTop{position:fixed;bottom:20px;right:20px;z-index:100;width:46px;height:46px;border-radius:16px;background:var(--accent);color:#fff;font-size:1.15em;font-weight:700;display:none;align-items:center;justify-content:center;box-shadow:0 12px 24px -10px var(--accent);transition:transform .2s}
+        #scrollTop{position:fixed;bottom:20px;right:20px;z-index:100;width:46px;height:46px;border-radius:16px;background:var(--accent);color:var(--on-accent);font-size:1.15em;font-weight:700;display:none;align-items:center;justify-content:center;box-shadow:0 12px 24px -10px var(--accent);transition:transform .2s}
         #scrollTop:hover{transform:translateY(-3px)}
         footer{text-align:center;font-family:var(--disp);font-size:.72em;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:56px 24px 44px}
         @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
