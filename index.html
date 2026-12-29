@@ -344,6 +344,49 @@
         }
     </style>
 <script>function coverFb(img, title) { const w = img.closest('.cover-wrap'); if (w) { w.innerHTML = '<div class="cover-fb">' + title + '</div>'; } }</script>
+    <style id="ui-polish-styles">
+        /* UI polish: original vanilla effects. Without JavaScript the existing design remains. */
+        #tabNav.ui-tabs{
+            position:relative;isolation:isolate;
+            background:rgba(0,41,52,.96);
+        }
+        body.light #tabNav.ui-tabs{background:rgba(255,255,255,.96)}
+        .ui-tab-indicator{position:absolute;left:0;top:0;z-index:-1;border-radius:12px;background:var(--accent);pointer-events:none}
+        #tabNav.ui-tabs .tab-btn{position:relative;z-index:1}
+        #tabNav.ui-tabs .tab-btn.active,#tabNav.ui-tabs .tab-btn.active:hover{background:transparent;color:var(--on-accent);transition:color .2s}
+        #tabNav.ui-tabs .tab-btn:not(.active):hover{background:var(--surface-2)}
+
+        .reading-grid .card-featured .cover,.recs-grid .cover-wrap,.pipeline-grid .cover-wrap,#heresyTimeline .tl-cover{
+            position:relative;overflow:hidden;translate:0 0;
+        }
+        .reading-grid .card-featured .cover{border-radius:10px}
+        .reading-grid .card-featured .cover::after,.recs-grid .cover-wrap::after,.pipeline-grid .cover-wrap::after,#heresyTimeline .tl-cover::after{
+            content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+            background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.32) 48%,transparent 75%);
+            background-size:200% 100%;
+        }
+        @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+            .reading-grid .card-featured:hover .cover,.recs-grid .card:hover .cover-wrap,.pipeline-grid .card-mini:hover .cover-wrap,#heresyTimeline .tl-node:hover .tl-cover{
+                translate:0 -4px;
+                box-shadow:0 14px 24px -12px rgba(0,0,0,.65);
+            }
+            .reading-grid .card-featured .cover,.recs-grid .cover-wrap,.pipeline-grid .cover-wrap,#heresyTimeline .tl-cover{
+                transition:translate .22s ease,box-shadow .22s ease;
+            }
+        }
+        @media(prefers-reduced-motion:no-preference){
+            .reading-grid .card-featured:active .cover,.recs-grid .card:active .cover-wrap,.pipeline-grid .card-mini:active .cover-wrap,#heresyTimeline .tl-node:active .tl-cover{
+                translate:0 1px;
+            }
+        }
+        #ui-reading-progress{position:fixed;inset:0 0 auto;height:3px;background:#FE6700;transform:scaleX(0);transform-origin:0 50%;z-index:200;pointer-events:none}
+        #statRead{font-variant-numeric:tabular-nums}
+        @media(prefers-reduced-motion:reduce){
+            .ui-tab-indicator,.reading-grid .card,.recs-grid .card,.pipeline-grid .card-mini,.card-featured,.tl-node,
+            .reading-grid .cover,.cover-wrap{animation:none!important;transition:none!important;translate:none!important}
+            .reading-grid .card-featured .cover,.recs-grid .cover-wrap,.pipeline-grid .cover-wrap,#heresyTimeline .tl-cover{translate:none!important}
+        }
+    </style>
 </head>
 <body>
 <script>try { if (localStorage.getItem('theme') === 'light') document.body.classList.add('light'); } catch (e) {}</script>
@@ -955,6 +998,236 @@ function openHeresy() {
   document.getElementById('tabNav').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
+</script>
+<script id="ui-polish-script">
+(function () {
+  'use strict';
+  const mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  const animations = new Set();
+  const cleanups = new Set();
+  const allowed = () => (!mq || !mq.matches) && typeof Element.prototype.animate === 'function';
+
+  function run(node, frames, duration, options) {
+    if (!node || !allowed()) return null;
+    let a;
+    try {
+      a = node.animate(frames, Object.assign({ duration: duration, iterations: 1, fill: 'none', easing: 'cubic-bezier(.22,.7,.3,1)' }, options || {}));
+      animations.add(a);
+      a.addEventListener('finish', () => animations.delete(a));
+      a.addEventListener('cancel', () => animations.delete(a));
+      return a;
+    } catch (e) { return null; }
+  }
+  function safe(fn) { try { fn(); } catch (e) { /* Keep the original page usable. */ } }
+
+  safe(function tabs() {
+    const nav = document.getElementById('tabNav');
+    if (!nav) return;
+    const indicator = document.createElement('span');
+    indicator.className = 'ui-tab-indicator';
+    indicator.setAttribute('aria-hidden', 'true');
+    let previousActive = null;
+    let previousBox = null;
+    let movement = null;
+    const keys = ['left', 'top', 'width', 'height'];
+
+    function measure() {
+      const active = nav.querySelector('.tab-btn.active');
+      if (!active) return null;
+      const n = nav.getBoundingClientRect(), r = active.getBoundingClientRect();
+      return {
+        active: active,
+        box: {
+          left: (r.left - n.left - nav.clientLeft) + 'px',
+          top: (r.top - n.top - nav.clientTop) + 'px',
+          width: r.width + 'px',
+          height: r.height + 'px'
+        }
+      };
+    }
+    function update(forceAnimate) {
+      const next = measure();
+      if (!next) return;
+      const changed = previousActive && previousActive !== next.active;
+      let from = previousBox;
+      if (movement && movement.playState === 'running') {
+        const cs = getComputedStyle(indicator);
+        from = {};
+        keys.forEach(k => { from[k] = cs[k]; });
+      }
+      if (!changed && previousBox && keys.every(k => previousBox[k] === next.box[k])) return;
+      if (movement) { movement.cancel(); movement = null; }
+      keys.forEach(k => { indicator.style[k] = next.box[k]; });
+      if (changed && from && allowed()) movement = run(indicator, [from, next.box], 320);
+      previousActive = next.active;
+      previousBox = next.box;
+    }
+    const initial = measure();
+    if (!initial) return;
+    nav.appendChild(indicator);
+    nav.classList.add('ui-tabs');
+    update(false);
+    if ('MutationObserver' in window) {
+      new MutationObserver(() => safe(() => update(true))).observe(nav, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    }
+    nav.addEventListener('click', () => safe(() => update(true)));
+    if ('ResizeObserver' in window) {
+      const ro = new ResizeObserver(() => safe(() => update(false)));
+      ro.observe(nav);
+      nav.querySelectorAll('.tab-btn').forEach(b => ro.observe(b));
+    } else {
+      window.addEventListener('resize', () => safe(() => update(false)));
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => safe(() => update(false)));
+  });
+
+  safe(function covers() {
+    const selector = '.card-featured, .recs-grid .card, .pipeline-grid .card-mini, #heresyTimeline .tl-node';
+    const glareState = new WeakMap();
+    function coverOf(card) {
+      return card && card.querySelector('.cover-wrap, .cover, .tl-cover');
+    }
+    function glare(card, touch) {
+      const cover = coverOf(card);
+      if (!cover || !allowed()) return;
+      const old = glareState.get(cover);
+      if (old) old.forEach(a => a.cancel());
+      const list = [];
+      const g = run(cover, [
+        { opacity: 0, backgroundPosition: '100% 0' },
+        { opacity: 1, backgroundPosition: '50% 0', offset: .45 },
+        { opacity: 0, backgroundPosition: '0% 0' }
+      ], 650, { pseudoElement: '::after' });
+      if (g) list.push(g);
+      if (touch) {
+        const lift = run(cover, [
+          { transform: 'scale(1)', offset: 0 },
+          { transform: 'scale(.97)', offset: .2 },
+          { transform: 'translateY(-3px) scale(1)', offset: .55 },
+          { transform: 'translateY(0) scale(1)', offset: 1 }
+        ], 480);
+        if (lift) list.push(lift);
+      }
+      glareState.set(cover, list);
+    }
+    document.addEventListener('pointerover', e => safe(() => {
+      if (e.pointerType !== 'mouse' || !(e.target instanceof Element)) return;
+      const card = e.target.closest(selector);
+      if (!card) return;
+      if (e.relatedTarget instanceof Element && card.contains(e.relatedTarget)) return;
+      glare(card, false);
+    }), { passive: true });
+    document.addEventListener('pointerdown', e => safe(() => {
+      if (e.pointerType === 'mouse' || !(e.target instanceof Element)) return;
+      const card = e.target.closest(selector);
+      if (card) glare(card, true);
+    }), { passive: true });
+  });
+
+  safe(function progress() {
+    const bar = document.createElement('div');
+    bar.id = 'ui-reading-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+    let queued = false;
+    function update() {
+      queued = false;
+      const root = document.documentElement;
+      const max = Math.max(0, root.scrollHeight - window.innerHeight);
+      const y = window.scrollY || root.scrollTop || 0;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+      bar.style.transform = 'scaleX(' + ratio + ')';
+    }
+    function schedule() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => safe(update));
+    }
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    window.addEventListener('load', schedule, { once: true });
+    if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(document.body);
+  });
+
+  let observer = null;
+  safe(function reveal() {
+    if (!('IntersectionObserver' in window) || !allowed()) return;
+    const seen = new WeakSet();
+    const count = document.getElementById('statRead');
+    const cards = Array.from(document.querySelectorAll('.reading-grid .card-featured, .recs-grid .card, .pipeline-grid .card-mini, #heresyTimeline .tl-node'));
+
+    function countUp() {
+      if (!count || !allowed()) return;
+      const finalText = count.textContent;
+      if (!/^\d+$/.test(finalText.trim())) return;
+      const target = Number(finalText);
+      if (target <= 0) return;
+      let frame = 0, timer = 0, ended = false;
+      const start = performance.now();
+      function end() {
+        if (ended) return;
+        ended = true;
+        cancelAnimationFrame(frame);
+        clearTimeout(timer);
+        count.textContent = finalText;
+        cleanups.delete(end);
+      }
+      cleanups.add(end);
+      timer = setTimeout(end, 1100);
+      function tick(now) {
+        if (ended) return;
+        try {
+          const t = Math.min(1, Math.max(0, (now - start) / 850));
+          if (t >= 1) { end(); return; }
+          count.textContent = String(Math.round(target * (1 - Math.pow(1 - t, 3))));
+          frame = requestAnimationFrame(tick);
+        } catch (e) { end(); }
+      }
+      frame = requestAnimationFrame(tick);
+    }
+
+    observer = new IntersectionObserver(entries => {
+      let index = 0;
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const node = entry.target;
+        observer.unobserve(node);
+        if (seen.has(node)) return;
+        seen.add(node);
+        if (!allowed()) return;
+        if (node === count) { safe(countUp); return; }
+        const delay = Math.min(index++, 4) * 45;
+        run(node, [
+          { opacity: 0, translate: '0 6px' },
+          { opacity: 1, translate: '0 0' }
+        ], 520, { delay: delay, fill: 'backwards' });
+      });
+    }, { threshold: .08 });
+    cards.forEach(card => observer.observe(card));
+    if (count) observer.observe(count);
+    document.addEventListener('focusin', e => {
+      animations.forEach(a => {
+        try {
+          const target = a.effect && a.effect.target;
+          if (target && target !== count && target.contains(e.target) && target.matches('.card-featured,.card,.card-mini,.tl-node')) a.cancel();
+        } catch (err) {}
+      });
+    });
+  });
+
+  function stop() {
+    if (!mq || !mq.matches) return;
+    animations.forEach(a => { try { a.cancel(); } catch (e) {} });
+    animations.clear();
+    Array.from(cleanups).forEach(fn => fn());
+    if (observer) observer.disconnect();
+  }
+  if (mq) {
+    if (mq.addEventListener) mq.addEventListener('change', stop);
+    else if (mq.addListener) mq.addListener(stop);
+  }
+})();
 </script>
 </body>
 </html>
