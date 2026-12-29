@@ -111,3 +111,8 @@ None. There is no `.env.example`, and the code has no `process.env`/`import.meta
 - Light theme: ivory #FFFAF3, ice-teal surfaces, accent ink #C83300.
 - Heresy tab: same scoped vars, recoloured to the dark orange/red ramp (#000F1B, #1D0000, #340000, #AA0400, #FE6700).
 - 2026-12-23 reading update: Chaos (Tom O'Neill) moved from Pipeline to Timeless Recommendations (9/10, Biography tag). A Thousand Sons set to status 'reading' in HERESY; the tile is now "Currently Reading" with 2 books (A Thousand Sons, The One Minute Manager, Open Library cover ISBN 9780688014292).
+
+## UI polish (2026-12-29, branch feat/ui-polish)
+- A separate inline `#ui-polish-styles` block and `#ui-polish-script` add original vanilla effects inspired by Magic UI and affectUI: a sliding tab highlight, cover lift and glare on hover or touch, a one-time Heresy read-count animation, one-time book-card reveals, and an orange scroll-progress line at the top.
+- The tab indicator and scroll-progress element are created only at runtime. Keep the original book containers, closing comments, cards and `HERESY` array unchanged because habit-tracker edits them by exact strings.
+- Animations run once, last less than 1.5 seconds, and are disabled by `prefers-reduced-motion`. Cards and tabs remain usable without the enhancement script.
